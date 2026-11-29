@@ -119,72 +119,9 @@ Fetch the Kindi `v0.7.2` release archive and build the container image locally u
    ```bash
     openssl rand -hex 24
    ```
-2. **Create a new Stack in Portainer** using compose.yml:
-   ```YAML
-   services:
-     kindi:
-       image: kindi:0.7.2
-       container_name: kindi-bonsai-9b
-       command: serve
-       restart: unless-stopped
-       security_opt:
-         - label=disable
-       devices:
-         - nvidia.com/gpu=all
-       ports:
-         - 8093:8093
-       volumes:
-         - ${KINDI_DATA_DIR}:/data
-       environment:
-         - KINDI_PACK=/data/pack-9b
-         - KINDI_CTX=65536
-         - KINDI_HEAD=exact
-         - KINDI_MODEL_NAME=bonsai2-9b
-         - KINDI_HOST=0.0.0.0
-         - KINDI_CARDS=1
-         - KINDI_REPEAT_STOP=1
-         - KINDI_CHECKPOINT_BUDGET_MB=1280
-         - KINDI_PARK_MAX=1
-         - KINDI_DENSE_SPACING=2048
-         - KINDI_PREFIX_MAX=2
-         - KINDI_MAX_TOKENS=65536
-         - CUDA_DEVICE_ORDER=PCI_BUS_ID
-         - CUDA_VISIBLE_DEVICES=0
-         - KINDI_BLOCKING_SYNC=0
-         - CUPY_CACHE_DIR=/data/state-9b/cupy
-         - CUDA_CACHE_PATH=/data/state-9b/cudacache
-         - KINDI_STATE_DIR=/data/state-9b
-         - KINDI_CPU_CACHE=/data/cpu
-         - HOME=/tmp
-         - KINDI_API_KEY=${KINDI_API_KEY}
+2. **Create a new Stack in Portainer** using the repo compose.yml manually or in Portainer
    
-       networks:
-         - kindi-net
-   
-     open-webui:
-       image: ghcr.io/open-webui/open-webui:main
-       container_name: open-webui-kindi
-       restart: unless-stopped
-       security_opt:
-         - label=disable
-       ports:
-         - 3000:8080
-       depends_on:
-         - kindi
-       volumes:
-         - ${OPENWEBUI_DATA_DIR}:/app/backend/data
-       environment:
-         - OPENAI_API_BASE_URLS=http://kindi:8093/v1
-         - OPENAI_API_KEYS=${KINDI_API_KEY}
-         - ENABLE_OLLAMA_API=false
-       networks:
-         - kindi-net
-
-   networks:
-     kindi-net:
-       driver: bridge
-   ```
-   NOTE: This is the values I came up with after testing my NViDIA 2060 GPU with 6GB VRAM, your experience may vary / you may want to adjust these values to your GPU...
+   NOTE: The YAML has the values I came up with after testing my NViDIA 2060 GPU with 6GB VRAM, your experience may vary / you may want to adjust these values to your GPU...
 
 4. **Configure Environment Variables in Portainer** before deploying the stack:
 
